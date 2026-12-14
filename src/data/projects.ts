@@ -15,16 +15,17 @@ export interface Project {
   featured?: boolean;     // destacado: ocupa más espacio y aparece primero
 }
 
-// TODO: sustituye estos ejemplos por tus proyectos reales.
 export const projects: Project[] = [
   {
-    title: 'Proyecto Full-Stack de ejemplo',
+    title: 'Plataforma de datos de amasadas',
     description: {
-      es: 'Aplicación web con Angular y API REST en Node.js/PHP sobre PostgreSQL, desplegada con Docker en Google Cloud. Sustituye este texto por la descripción de tu proyecto: qué problema resuelve y qué impacto tuvo.',
-      en: 'Web app with Angular and a Node.js/PHP REST API on PostgreSQL, deployed with Docker on Google Cloud. Replace this text with your project: what problem it solves and the impact it had.',
+      es: 'Producto de datos end-to-end para plantas de hormigón: los sensores publican por MQTT, Kafka transporta los eventos y un lakehouse medallion en Delta Lake los convierte en un modelo en estrella con historial de recetas (SCD2). Los KPIs se sirven con una API FastAPI, un servidor MCP y un agente LangGraph, y el mismo modelo corre en Databricks y Snowflake. Ingesta idempotente: reprocesar Kafka desde el inicio no duplica datos.',
+      en: 'End-to-end data product for concrete plants: sensors publish over MQTT, Kafka carries the events and a medallion lakehouse on Delta Lake turns them into a star schema with recipe history (SCD2). KPIs are served through a FastAPI API, an MCP server and a LangGraph agent, and the same model runs on Databricks and Snowflake. Idempotent ingestion: replaying Kafka from the start never duplicates data.',
     },
-    category: 'fullstack',
-    tags: ['Angular', 'Node.js', 'PostgreSQL', 'Docker', 'GCP'],
+    category: 'data',
+    tags: ['Python', 'Kafka', 'Delta Lake', 'Databricks', 'FastAPI', 'LangGraph'],
+    repo: 'https://github.com/FeRamia/amasadas-data-platform',
+    featured: true,
   },
   {
     title: 'Simulación Castellón — Analítica',
@@ -36,23 +37,5 @@ export const projects: Project[] = [
     tags: ['Python', 'DuckDB', 'Monte Carlo', 'Power BI'],
     // repo: 'https://github.com/FeRamia/NOMBRE-DEL-REPO',
     featured: true,
-  },
-  {
-    title: 'Proyecto de IA de ejemplo',
-    description: {
-      es: 'Modelo de machine learning aplicado a un problema real (predicción, clasificación…). Explica el enfoque, los datos y los resultados obtenidos.',
-      en: 'Machine learning model applied to a real problem (forecasting, classification…). Explain the approach, the data and the results.',
-    },
-    category: 'ai',
-    tags: ['Python', 'scikit-learn', 'Pandas'],
-  },
-  {
-    title: 'Automatización de ejemplo',
-    description: {
-      es: 'Scripts en Python que automatizan un proceso repetitivo. Indica cuánto tiempo o cuántos errores ahorra.',
-      en: 'Python scripts that automate a repetitive process. State how much time or how many errors it saves.',
-    },
-    category: 'automation',
-    tags: ['Python', 'Automation'],
   },
 ];
